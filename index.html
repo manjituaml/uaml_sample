@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAML · employee gateway</title>
+    <style>
+        /* reset & base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* main decorative container – subtle card for the UAML identity */
+        main {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            width: 100%;
+            max-width: 720px;
+            padding: 3rem 2rem 2.5rem 2rem;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 
+                0 20px 35px -8px rgba(0,30,50,0.15),
+                inset 0 0 0 1px rgba(255,255,255,0.7);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* UAML abstract identity – soft branded moment */
+        main::before {
+            content: "UAML";
+            font-size: 5rem;
+            font-weight: 600;
+            letter-spacing: 0.5rem;
+            color: #1e3b5c;
+            opacity: 0.15;
+            display: block;
+            line-height: 1;
+            margin-bottom: 1.2rem;
+            text-shadow: 2px 4px 12px rgba(255,255,255,0.8);
+            pointer-events: none;
+        }
+
+        /* elegant micro paragraph — adds a bit of welcome context */
+        main::after {
+            content: "internal workspace & employee directory";
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2c5779;
+            background: rgba(44,87,121,0.08);
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        /* hide any accidental text inside main (just to keep structure clean) */
+        main {
+            color: transparent;
+        }
+
+        /* ground – the interactive zone */
+        .ground {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffffcc;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 80px;
+            padding: 0.75rem;
+            box-shadow: 
+                0 25px 40px -14px #1a3448,
+                0 0 0 1px rgba(255,255,255,0.8) inset,
+                0 0 0 2px rgba(22, 48, 73, 0.1);
+            transition: box-shadow 0.2s;
+        }
+
+        .ground:hover {
+            box-shadow: 
+                0 30px 45px -12px #0d2a3c,
+                0 0 0 1px rgba(255,255,255,0.9) inset,
+                0 0 0 3px rgba(22, 48, 73, 0.15);
+        }
+
+        /* stylish link button */
+        .ground a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: linear-gradient(115deg, #1f4b6e, #2b587c);
+            color: white;
+            text-decoration: none;
+            font-weight: 550;
+            font-size: 1.4rem;
+            letter-spacing: 0.3px;
+            padding: 1.2rem 1.8rem;
+            border-radius: 70px;
+            box-shadow: 
+                0 6px 0 #0c2a40,
+                0 10px 18px -6px #1f3f58,
+                inset 0 1px 2px rgba(255,255,255,0.4);
+            transition: all 0.18s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-shadow: 0 1px 2px #00000025;
+            white-space: nowrap;
+        }
+
+        .ground a:hover {
+            background: linear-gradient(115deg, #23587f, #316a93);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 9px 0 #0c2a40,
+                0 18px 28px -8px #0f3147,
+                inset 0 1px 3px #ffffff70;
+        }
+
+        .ground a:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 3px 0 #0c2a40,
+                0 8px 18px -6px #16394e;
+        }
+
+        /* subtle arrow icon (unicode, but fits) */
+        .ground a::after {
+            content: "→";
+            font-size: 1.8rem;
+            font-weight: 300;
+            line-height: 1;
+            transition: transform 0.2s;
+        }
+
+        .ground a:hover::after {
+            transform: translateX(6px);
+        }
+
+        /* extra bit of personality – small footer-like hint */
+        .ground {
+            position: relative;
+        }
+
+        .ground::before {
+            content: "▲  secure access  ▲";
+            position: absolute;
+            top: -2.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: #1d3f59;
+            font-weight: 400;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            white-space: nowrap;
+            border: 1px solid white;
+            opacity: 0.8;
+        }
+
+        /* make everything responsive & neat */
+        @media (max-width: 500px) {
+            main {
+                padding: 2rem 1rem 1.8rem 1rem;
+                border-radius: 36px 36px 28px 28px;
+            }
+            main::before {
+                font-size: 3.4rem;
+                letter-spacing: 0.2rem;
+            }
+            main::after {
+                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+            }
+            .ground a {
+                font-size: 1.2rem;
+                padding: 1rem 1.4rem;
+            }
+            .ground a::after {
+                font-size: 1.5rem;
+            }
+            .ground::before {
+                font-size: 0.65rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .ground a {
+                white-space: normal;
+                word-break: keep-all;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- main holds only the UAML brand (via pseudo‑elements) -->
+    <main></main>
+
+    <!-- ground remains the interactive container with the employee link -->
+    <div class="ground">
+        <a href="#">Go TO Employee Page</a>
+    </div>
+</body>
+</html>
